@@ -6,7 +6,7 @@ A simple, straightforward FFT Implementation in C/C++. It is designed to give go
 Check the source tab above for git repository
 
 ```
-git clone https://code.google.com/p/hsfft/
+git clone https://github.com/rafat/hsfft.git
 ```
 
 If you don't use git then the zip archive is available at sourceforge.

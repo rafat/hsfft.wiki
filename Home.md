@@ -26,7 +26,7 @@ HSFFT is designed specifically to handle time series data efficiently.  The soft
 
 |**[Example Code 1](https://github.com/rafat/hsfft/wiki/fftdemo)**| Complex FFT/IFFT Demo Code|
 |:----------------------------------------------------------------|:--------------------------|
-|**[Example Code 2](http://code.google.com/p/hsfft/wiki/convdemo)**| Convolution Demo          |
+|**[Example Code 2](https://github.com/rafat/hsfft/wiki/convdemo)**| Convolution Demo          |
 
 Usage -
 

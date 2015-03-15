@@ -64,16 +64,16 @@ fft_exec(obj,inp,oup); // Compute FFT
  free(oup);
  free_fft(obj);
 ```
-> ### 2. Real FFT/IFFT ( r2c Real Input, Complex Output and c2r - Complex Input and Real Output)
+### 2. Real FFT/IFFT ( r2c Real Input, Complex Output and c2r - Complex Input and Real Output)
 
-> _**Requirements - real.h,real.c,hsfft.h,hsfft.c**_
+_**Requirements - real.h,real.c,hsfft.h,hsfft.c**_
 
-> _**Important Note- This works only with even length data. For odd length real data use the complex FFT by setting all imaginary inputs to zero.**_
+_**Important Note- This works only with even length data. For odd length real data use the complex FFT by setting all imaginary inputs to zero.**_
 ```
  fft_real_object obj = fft_real_init(N,1); // Initialize FFT object obj . 
 //N - FFT Length. 1 - r2c and -1 for c2r
 ```
-> // FFT Object obj , thus created, can be used as many time as you wish.
+// FFT Object obj , thus created, can be used as many time as you wish.
 ```
 double* inp = (double*) malloc (sizeof(double) * N); // Allocate Input Data
 fft_data* oup = (fft_data*) malloc (sizeof(fft_data) * N); // Allocate Output Data
@@ -90,41 +90,41 @@ Object memory can be deallocated by
 ```
 free_real_fft(obj);
 ```
-> ### 3. Convolution
+### 3. Convolution
 
-> _**Requirements - conv.h,conv.c,real.h,real.c,hsfft.h,hsfft.c**_
+_**Requirements - conv.h,conv.c,real.h,real.c,hsfft.h,hsfft.c**_
 
-> Two methods are available - An unoptimized direct convolution and a FFT based convolution
+Two methods are available - An unoptimized direct convolution and a FFT based convolution
 
-> Allocate inputs and outputs
+Allocate inputs and outputs
 ```
   double* inp1 = (double*) malloc (sizeof(double) * N);
   double* inp2 = (double*) malloc (sizeof(double) * L);
   double* oup = (double*) malloc (sizeof(double) * M); // M = N + L - 1
 ```
-> a.) Direct Convolution is straightforward
+a.) Direct Convolution is straightforward
 ```
  conv_direct(inp1,N,inp2,L,oup); // N - Length of Input 1 while 
 //L is the length of Input 2
 ```
-> b.) FFT based Convolution
+b.) FFT based Convolution
 ```
  conv_object obj = conv_init(N,L); // Initialize Convolution object obj .
  //N - Length of Input 1 while L is the length of Input 2
 
  conv_fft(obj,inp1,inp2,oup); //Execute Convolution
 ```
-> Deallocate Memory
+Deallocate Memory
 ```
   free(inp1);
   free(inp2);
   free(oup);
   free_conv(obj);
 ```
-> _**Important Note - Inputs are added sequentially. Length N should correspond to inp1 and length L should correspond to inp2.**_
+_**Important Note - Inputs are added sequentially. Length N should correspond to inp1 and length L should correspond to inp2.**_
 
 
-> _Contact - rafat.hsn@gmail.com for any bug reporting, error corrections and recommendations._
+_Contact - rafat.hsn@gmail.com for any bug reporting, error corrections and recommendations._
 
 
 
